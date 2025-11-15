@@ -14,7 +14,7 @@ function getComputerChoice() {
 }
 
 function getHumanChoice() {
-    return prompt().toLowerCase();
+    return window.prompt("Call it!").toLowerCase();
 }
 
 function playRound() {
@@ -61,20 +61,20 @@ function playGame() {
     }
 
     console.log("Game over!");
+
+    if (humanScore > computerScore) {
+        console.log("You win!");
+    } else if (computerScore > humanScore) {
+        console.log("You lose!");
+    } else {
+        console.log("It's a draw!");
+    }
+
+    console.log(`Your score: ${humanScore}`);
+    console.log(`Computer score: ${computerScore}`);
 }
 
 let humanScore = 0;
 let computerScore = 0;
 
 playGame();
-
-if (humanScore > computerScore) {
-    console.log("You win!");
-} else if (computerScore > humanScore) {
-    console.log("You lose!");
-} else {
-    console.log("It's a draw!");
-}
-
-console.log(`Your score: ${humanScore}`);
-console.log(`Computer score: ${computerScore}`);
